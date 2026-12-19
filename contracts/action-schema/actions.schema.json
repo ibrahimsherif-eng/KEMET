@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MuseumAction",
+  "oneOf": [
+    {"title":"ShowArtifact","type":"object","additionalProperties":false,"required":["type","artifact_id"],"properties":{"type":{"const":"show_artifact"},"artifact_id":{"type":"string","minLength":1}}},
+    {"title":"Rotate","type":"object","additionalProperties":false,"required":["type","degrees"],"properties":{"type":{"const":"rotate"},"degrees":{"type":"number","minimum":-360,"maximum":360}}},
+    {"title":"ReturnToIdle","type":"object","additionalProperties":false,"required":["type"],"properties":{"type":{"const":"return_to_idle"}}}
+  ]
+}

@@ -1,0 +1,58 @@
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 44px) 24px;
+}
+.gallery-card {
+  display: flex; flex-direction: column; min-width: 0;
+  border-bottom: 1px solid var(--line);
+}
+.gallery-art {
+  position: relative; display: grid; place-items: center;
+  width: 100%; aspect-ratio: 4 / 3; overflow: hidden;
+  padding: 0; border: 0; border-radius: 2px;
+  background: var(--image-mat); color: var(--accent);
+}
+.gallery-art img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+}
+.gallery-art:hover { background: var(--image-mat-hover); }
+.gallery-card-index {
+  position: absolute; inset-block-end: 12px; inset-inline-start: 12px;
+  min-width: 32px; padding: 2px 6px;
+  background: var(--chip); color: var(--ink);
+  font: 500 12px/1.5 'IBM Plex Sans', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.gallery-card-body {
+  display: flex; flex: 1; flex-direction: column;
+  padding: 18px 2px 12px;
+}
+.gallery-card-meta { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
+.gallery-tag { color: var(--accent); font-size: 12px; }
+.gallery-source-label { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.gallery-card h3 {
+  margin: 8px 0 6px; color: var(--ink);
+  font-size: 20px; font-weight: 500; line-height: 1.4;
+}
+.gallery-card small, .gallery-card p {
+  color: var(--muted); font-size: 14px; line-height: 1.65;
+}
+.gallery-card p { flex: 1; }
+.gallery-card .gallery-pending { color: var(--muted); }
+.gallery-card .gallery-period { flex: none; margin-top: 8px; color: var(--accent); }
+.gallery-select {
+  display: inline-flex; align-items: center; justify-content: space-between;
+  width: 100%; min-height: 48px; margin-top: 18px; padding: 8px 0;
+  border: 0; border-top: 1px solid var(--line);
+  background: none; color: var(--ink); text-align: start;
+  font-size: 14px; font-weight: 500;
+}
+.gallery-select:hover { color: var(--accent); }
+@media (max-width: 1350px) { .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) {
+  .gallery-grid { grid-template-columns: 1fr; gap: 32px; }
+  .gallery-art { aspect-ratio: 5 / 3; }
+  .gallery-card h3 { font-size: 21px; }
+}
