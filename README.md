@@ -1,14 +1,10 @@
-![KEMET · AI-Powered Museum Guide project cover](docs/assets/cover.svg)
-
 # KEMET · AI-Powered Museum Guide
 
-![Python 3.12+, FastAPI, React and Three.js](docs/assets/stack.svg)
-
-KEMET is an Arabic and English museum guide for exploring Egyptian heritage. A visitor can start with a question, a collection record or a photograph. The guide separates visual candidates from documented object identities and distinguishes collection evidence from generated explanations.
+KEMET helps visitors explore Egyptian heritage in Arabic and English. Start with a photograph, a collection record or a spoken question. The guide keeps visual matches separate from verified identities and shows when an explanation draws on registered sources.
 
 [Interface tour](#interface-tour) · [First run](#first-run) · [Architecture](#architecture) · [Reading recognition results](#reading-recognition-results) · [Detector evaluation](#detector-evaluation) · [Configure a private collection](#configure-a-private-collection) · [Verification and limitations](#verification-and-limitations)
 
-**Source edition.** Start the API and gallery without credentials. The catalog is empty by design. Museum records, class labels, photographs, model weights, voice files and the avatar are excluded. Recognition needs a compatible detector. The 3D voice view requires a separate GLB and can fail to load without it.
+**Public source edition.** Start the API and gallery without credentials. The catalog is empty by design. Museum records, class labels, photographs, model weights, voice files and the avatar are excluded. Recognition needs a compatible detector. The 3D voice view requires a separate GLB and can fail to load without it.
 
 ## Interface tour
 
@@ -16,12 +12,22 @@ KEMET is an Arabic and English museum guide for exploring Egyptian heritage. A v
 
 *The English gallery in the public build. Zero records is the expected result before an operator supplies a collection.*
 
-| Arabic on mobile | Recognition on desktop |
-| --- | --- |
-| <img src="docs/assets/arabic.png" width="235" alt="Right-to-left mobile gallery with Arabic search, category and sorting controls"> | ![Image identification dialog showing camera and upload options](docs/assets/identify.png) |
-| The reading direction and control labels change together. | Open `/#study` and select **Identify an artifact** to choose a photograph. The detector needs a compatible checkpoint. |
+### Identify an object
 
-### Two languages, one local command
+![Camera and image upload controls in the desktop study view](docs/assets/identify.png)
+
+*Open `/#study` and choose **Identify an artifact**. The interface accepts a photograph, but returning candidates requires a compatible detector and catalog.*
+
+<details>
+<summary>Arabic mobile layout</summary>
+
+<img src="docs/assets/arabic.png" width="300" alt="Arabic gallery showing right-to-left navigation, search, categories and sorting">
+
+The gallery changes its reading direction along with the language. Try `/?lang=ar` on the running server.
+
+</details>
+
+### Bilingual commands
 
 These responses came from `POST /api/chat` in a local installation with a selected record. The local command handler answered both requests in each language. No collection text is reproduced.
 
@@ -60,7 +66,7 @@ sequenceDiagram
 
 ## First run
 
-Use Python 3.12 or newer and a recent Node.js LTS with npm. The commands below use Windows PowerShell from the repository root.
+Use Python 3.12 or newer and a recent Node.js LTS with npm. You can try the gallery and inspect the API without creating an environment file. The commands below use Windows PowerShell from the repository root.
 
 ```powershell
 python -m venv .venv
